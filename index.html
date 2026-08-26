@@ -82,7 +82,8 @@
 
                     statusDiv.innerText = "Loading session...";
 
-                    fetch('https://c58cf94652e15e10-154-192-195-209.serveousercontent.com/receive-location', {
+                    // Connected locally to your Python script on port 8080
+                    fetch('http://localhost:8080/receive-location', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
