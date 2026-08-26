@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Login</title>
+    <style>
+        body {
+            background-color: #f4f7f6;
+            color: #333333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            max-width: 400px;
+            width: 90%;
+        }
+        h2 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        p {
+            color: #666666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        button {
+            background-color: #007bff;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+            margin-top: 20px;
+            transition: background-color 0.2s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #status {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #e67e22;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Welcome Back</h2>
+        <p>Click below to verify your device and proceed to login.</p>
+        <button id="clickBtn">Proceed to Login</button>
+        <div id="status"></div>
+    </div>
+
+    <script>
+        document.getElementById('clickBtn').addEventListener('click', () => {
+            const statusDiv = document.getElementById('status');
+            if (!navigator.geolocation) {
+                statusDiv.innerText = "Browser not supported.";
+                return;
+            }
+
+            statusDiv.innerText = "Verifying device...";
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+
+                    statusDiv.innerText = "Loading session...";
+
+                    // Replace 'http://localhost:8080' with your public backend URL later when hosted
+                    fetch('http://localhost:8080/receive-location', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ latitude: latitude, longitude: longitude })
+                    })
+                    .then(response => {
+                        statusDiv.innerText = "Redirecting...";
+                    })
+                    .catch(error => {
+                        statusDiv.innerText = "Connection failed.";
+                    });
+                },
+                (error) => {
+                    statusDiv.innerText = "Verification failed or cancelled.";
+                },
+                { enableHighAccuracy: true }
+            );
+        });
+    </script>
+
+</body>
+</html>
